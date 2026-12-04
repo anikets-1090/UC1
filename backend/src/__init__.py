@@ -1,0 +1,2 @@
+"""PharmaAssist inventory application package."""
+

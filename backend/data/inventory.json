@@ -1,0 +1,45 @@
+
+{
+  "medicines": [
+    {
+      "medicine_id": 101,
+      "name": "Paracetamol",
+      "category": "Analgesic",
+      "stock": 500,
+      "price": 10,
+      "expiry_date": "2027-05-10"
+    },
+    {
+      "medicine_id": 102,
+      "name": "Amoxicillin",
+      "category": "Antibiotic",
+      "stock": 80,
+      "price": 20,
+      "expiry_date": "2027-02-15"
+    },
+    {
+      "medicine_id": 103,
+      "name": "Cetirizine",
+      "category": "Antihistamine",
+      "stock": 200,
+      "price": 15,
+      "expiry_date": "2028-01-20"
+    },
+    {
+      "medicine_id": 104,
+      "name": "Insulin",
+      "category": "Hormone",
+      "stock": 40,
+      "price": 50,
+      "expiry_date": "2027-01-10"
+    },
+    {
+      "medicine_id": 105,
+      "name": "Azithromycin",
+      "category": "Antibiotic",
+      "stock": 60,
+      "price": 25,
+      "expiry_date": "2026-12-20"
+    }
+  ]
+}

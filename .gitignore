@@ -1,0 +1,23 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Common generated files
+*.log
+coverage/
+dist/
+build/
+__pycache__/
+*.py[cod]
+node_modules/
