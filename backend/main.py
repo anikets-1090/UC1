@@ -7,6 +7,7 @@ from fastapi.responses import StreamingResponse
 
 from src.agent import agent
 
+
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="PharmaAssist API", version="1.0.0")
