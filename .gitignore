@@ -21,3 +21,8 @@ build/
 __pycache__/
 *.py[cod]
 node_modules/
+
+# Local Redis-like cache dump
+backend/src/redis/dump.json
+backend/src/redis/dump.tmp
+.pytest_cache/

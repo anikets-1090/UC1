@@ -1,16 +1,24 @@
 import logging
 import json
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from fastapi.responses import StreamingResponse
 
 from src.agent import agent
+from src.tools import warm_up
 
 
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="PharmaAssist API", version="1.0.0")
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    warm_up()
+    yield
+
+
+app = FastAPI(title="PharmaAssist API", version="1.0.0", lifespan=lifespan)
 
 
 class ChatRequest(BaseModel):
@@ -47,7 +55,9 @@ def _stream_response(message: str):
             {"messages": [{"role": "user", "content": message}]},
             stream_mode="messages",
         ):
-            if metadata.get("langgraph_node") != "model":
+            node = metadata.get("langgraph_node", "")
+            # "model" streams LLM tokens; the guardrail node emits a refusal.
+            if node != "model" and not node.startswith("input_guardrail"):
                 continue
 
             text = _text_from_chunk(chunk)

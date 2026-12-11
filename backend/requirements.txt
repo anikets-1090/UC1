@@ -3,3 +3,6 @@ langchain-groq
 python-dotenv
 fastapi
 uvicorn[standard]
+langchain-community
+langchain-text-splitters
+fastembed

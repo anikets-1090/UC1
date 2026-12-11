@@ -1,45 +1,132 @@
-
 {
   "medicines": [
     {
       "medicine_id": 101,
       "name": "Paracetamol",
       "category": "Analgesic",
-      "stock": 500,
       "price": 10,
-      "expiry_date": "2027-05-10"
+      "batches": [
+        {
+          "batch_id": "PCM-2501",
+          "supplier": "MediSource Pharma",
+          "received_date": "2026-03-05",
+          "expiry_date": "2027-03-10",
+          "stock": 300,
+          "purchase_price": 6
+        },
+        {
+          "batch_id": "PCM-2611",
+          "supplier": "MediSource Pharma",
+          "received_date": "2026-11-20",
+          "expiry_date": "2028-06-30",
+          "stock": 200,
+          "purchase_price": 7
+        }
+      ]
     },
     {
       "medicine_id": 102,
       "name": "Amoxicillin",
       "category": "Antibiotic",
-      "stock": 80,
       "price": 20,
-      "expiry_date": "2027-02-15"
+      "batches": [
+        {
+          "batch_id": "AMX-2503",
+          "supplier": "HealthLine Distributors",
+          "received_date": "2026-03-12",
+          "expiry_date": "2027-02-15",
+          "stock": 30,
+          "purchase_price": 12
+        },
+        {
+          "batch_id": "AMX-2610",
+          "supplier": "HealthLine Distributors",
+          "received_date": "2026-10-18",
+          "expiry_date": "2027-12-31",
+          "stock": 50,
+          "purchase_price": 13
+        }
+      ]
     },
     {
       "medicine_id": 103,
       "name": "Cetirizine",
       "category": "Antihistamine",
-      "stock": 200,
       "price": 15,
-      "expiry_date": "2028-01-20"
+      "batches": [
+        {
+          "batch_id": "CTZ-2406",
+          "supplier": "MediSource Pharma",
+          "received_date": "2025-06-10",
+          "expiry_date": "2026-11-30",
+          "stock": 20,
+          "purchase_price": 8
+        },
+        {
+          "batch_id": "CTZ-2508",
+          "supplier": "MediSource Pharma",
+          "received_date": "2026-08-02",
+          "expiry_date": "2028-01-20",
+          "stock": 100,
+          "purchase_price": 9
+        },
+        {
+          "batch_id": "CTZ-2611",
+          "supplier": "MediSource Pharma",
+          "received_date": "2026-11-25",
+          "expiry_date": "2028-10-15",
+          "stock": 80,
+          "purchase_price": 9
+        }
+      ]
     },
     {
       "medicine_id": 104,
       "name": "Insulin",
       "category": "Hormone",
-      "stock": 40,
       "price": 50,
-      "expiry_date": "2027-01-10"
+      "batches": [
+        {
+          "batch_id": "INS-2509",
+          "supplier": "CarePlus Biologics",
+          "received_date": "2026-09-01",
+          "expiry_date": "2027-01-10",
+          "stock": 15,
+          "purchase_price": 36
+        },
+        {
+          "batch_id": "INS-2612",
+          "supplier": "CarePlus Biologics",
+          "received_date": "2026-12-01",
+          "expiry_date": "2027-09-30",
+          "stock": 25,
+          "purchase_price": 38
+        }
+      ]
     },
     {
       "medicine_id": 105,
       "name": "Azithromycin",
       "category": "Antibiotic",
-      "stock": 60,
       "price": 25,
-      "expiry_date": "2026-12-20"
+      "batches": [
+        {
+          "batch_id": "AZI-2505",
+          "supplier": "HealthLine Distributors",
+          "received_date": "2026-05-20",
+          "expiry_date": "2026-12-20",
+          "stock": 20,
+          "purchase_price": 16
+        },
+        {
+          "batch_id": "AZI-2611",
+          "supplier": "HealthLine Distributors",
+          "received_date": "2026-11-12",
+          "expiry_date": "2027-11-30",
+          "stock": 40,
+          "purchase_price": 17
+        }
+      ]
     }
   ]
 }
