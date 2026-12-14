@@ -15,10 +15,7 @@ load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
 
-# When true, the agent also gets the RAG knowledge-base tool.
-ADVANCED_AGENT = os.getenv("ADVANCED_AGENT", "false").strip().lower() in {
-    "1", "true", "yes", "on",
-}
+ADVANCED_AGENT = os.getenv("ADVANCED_AGENT", "False").lower().strip() == "true"
 
 if not api_key:
     raise ValueError(
