@@ -15,8 +15,6 @@ load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
 
-ADVANCED_AGENT = os.getenv("ADVANCED_AGENT", "False").lower().strip() == "true"
-
 if not api_key:
     raise ValueError(
         "GROQ_API_KEY is missing. Please check your .env file."
@@ -29,11 +27,9 @@ llm = ChatGroq(
     streaming=True
 )
 
-tools = list(INVENTORY_TOOLS)
+# Inventory tools plus RAG over the policy/SOP documents in data/knowledge.
+tools = [*INVENTORY_TOOLS, search_knowledge_base]
 
-
-if ADVANCED_AGENT:
-    tools.append(search_knowledge_base)
 
 @before_agent(can_jump_to=["end"], name="input_guardrail")
 def input_guardrail(state, runtime):
@@ -78,10 +74,7 @@ SYSTEM_PROMPT = """
     - Stay within pharmacy inventory topics; politely decline anything else.
 
     NOTE: All cost in INR.
-    """
 
-if ADVANCED_AGENT:
-    SYSTEM_PROMPT += """
     Knowledge base:
 
     - Use the search_knowledge_base tool for questions about storage, expiry,
@@ -100,4 +93,4 @@ agent = create_agent(
 )
 
 
-print(f"PharmaAssist agent initialized successfully! (advanced={ADVANCED_AGENT})")
+print("PharmaAssist agent initialized successfully!")

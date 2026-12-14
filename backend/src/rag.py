@@ -1,10 +1,3 @@
-"""RAG over the documents in backend/data/knowledge, built with LangChain.
-
-Pipeline: DirectoryLoader/TextLoader -> MarkdownHeaderTextSplitter +
-RecursiveCharacterTextSplitter -> FastEmbed embeddings -> InMemoryVectorStore.
-The index is built lazily on first search. The embedding model runs locally
-(ONNX) and is downloaded once on first use.
-"""
 from pathlib import Path
 
 from langchain.tools import tool
@@ -21,12 +14,12 @@ EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 100
 TOP_K = 4
+MIN_SCORE = 0.58
 
 _HEADERS = [("#", "title"), ("##", "section")]
 
 
 def load_documents(directory: Path = KNOWLEDGE_DIR):
-    """Load .md/.txt files and split them into chunks that keep their headings."""
     if not directory.is_dir():
         return []
 
@@ -68,7 +61,8 @@ def get_vector_store() -> InMemoryVectorStore:
 def search_knowledge_base(query: str) -> str:
     """Search the pharmacy knowledge base (storage, expiry, reorder, billing
     and dispensing policies, SOPs) and return the most relevant passages."""
-    results = get_vector_store().similarity_search(query, k=TOP_K)
+    scored = get_vector_store().similarity_search_with_score(query, k=TOP_K)
+    results = [doc for doc, score in scored if score >= MIN_SCORE]
     if not results:
         return "No relevant information found in the knowledge base."
     return "\n\n".join(

@@ -12,3 +12,4 @@
 12. Give me a summary of the inventory problems today
 13. Bill 2 Insulin and 3
 14. Bill for -5 Paracetamol
+15. What should I do with the expired Cetirizine?
