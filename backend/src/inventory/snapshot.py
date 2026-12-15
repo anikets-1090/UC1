@@ -2,7 +2,7 @@ import threading
 from bisect import bisect_left, bisect_right
 from datetime import date, datetime, timedelta
 
-from ..redis import get_store
+from ..cache import cache_delete_prefix, cache_get, cache_set
 from .domain import summarize_medicine
 from .repository import inventory_version, read_inventory
 
@@ -81,7 +81,7 @@ def _seconds_until_midnight() -> int:
 
 
 def get_snapshot() -> Snapshot:
-    """Return the indexed inventory, using the local Redis-like store as a cache."""
+    """Return the indexed inventory, using Redis (REDIS_URL) as a cache."""
     global _snapshot, _snapshot_key
     key = f"{CACHE_PREFIX}{inventory_version()}:{date.today()}"
     if _snapshot is not None and key == _snapshot_key:
@@ -91,25 +91,22 @@ def get_snapshot() -> Snapshot:
         if _snapshot is not None and key == _snapshot_key:
             return _snapshot
 
-        store = get_store()
-        summaries = store.get(key)
+        summaries = cache_get(key)
         if summaries is None:
             today = date.today()
             summaries = [summarize_medicine(m, today) for m in read_inventory()]
-            store.delete(*store.keys(f"{CACHE_PREFIX}*"))  # drop stale versions
-            store.set(key, summaries, ex=_seconds_until_midnight())
+            cache_delete_prefix(CACHE_PREFIX)  # drop stale versions
+            cache_set(key, summaries, ex=_seconds_until_midnight())
 
         _snapshot, _snapshot_key = Snapshot(summaries), key
         return _snapshot
 
 
 def warm_up() -> None:
-    """Build the index now so the first user request is not slow."""
     get_snapshot()
 
 
 def reset_snapshot() -> None:
-    """Drop the in-process snapshot (the store cache is untouched). For tests."""
     global _snapshot, _snapshot_key
     with _lock:
         _snapshot, _snapshot_key = None, None

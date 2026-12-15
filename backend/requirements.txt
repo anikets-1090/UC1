@@ -6,3 +6,4 @@ uvicorn[standard]
 langchain-community
 langchain-text-splitters
 fastembed
+redis
