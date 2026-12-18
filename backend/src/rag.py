@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from langchain.tools import tool
@@ -10,7 +11,7 @@ from langchain_text_splitters import (
 )
 
 KNOWLEDGE_DIR = Path(__file__).resolve().parents[1] / "data" / "knowledge"
-EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL")
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 100
 TOP_K = 4

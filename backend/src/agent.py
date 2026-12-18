@@ -14,6 +14,7 @@ from .tools import INVENTORY_TOOLS
 load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
+model = os.getenv("LLM_MAIN_MODEL")
 
 if not api_key:
     raise ValueError(
@@ -21,7 +22,7 @@ if not api_key:
     )
 
 llm = ChatGroq(
-    model="openai/gpt-oss-20b",
+    model=model,
     temperature=0,
     api_key=api_key,
     streaming=True
